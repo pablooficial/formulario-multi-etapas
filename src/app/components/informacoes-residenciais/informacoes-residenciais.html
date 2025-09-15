@@ -1,0 +1,94 @@
+<form [formGroup]="form" class="row g-3">
+  <!-- CEP -->
+  <div class="col-md-4">
+    <label for="cep" class="form-label">CEP *</label>
+    <div class="input-group">
+      <input 
+        type="text" 
+        class="form-control"
+        [class.is-invalid]="isFieldInvalid('cep')"
+        id="cep" 
+        formControlName="cep"
+        mask="00000-000"
+        placeholder="00000-000">
+      <span class="input-group-text" *ngIf="buscandoCep">
+        <div class="spinner-border spinner-border-sm" role="status"></div>
+      </span>
+    </div>
+    <div class="invalid-feedback">
+      {{ getFieldError('cep') }}
+    </div>
+    <small class="form-text text-muted">Digite o CEP para preenchimento automático</small>
+  </div>
+
+  <!-- Endereço -->
+  <div class="col-md-8">
+    <label for="endereco" class="form-label">Endereço *</label>
+    <input 
+      type="text" 
+      class="form-control"
+      [class.is-invalid]="isFieldInvalid('endereco')"
+      id="endereco" 
+      formControlName="endereco"
+      placeholder="Rua, Avenida, etc.">
+    <div class="invalid-feedback">
+      {{ getFieldError('endereco') }}
+    </div>
+  </div>
+
+  <!-- Bairro -->
+  <div class="col-md-6">
+    <label for="bairro" class="form-label">Bairro *</label>
+    <input 
+      type="text" 
+      class="form-control"
+      [class.is-invalid]="isFieldInvalid('bairro')"
+      id="bairro" 
+      formControlName="bairro"
+      placeholder="Nome do bairro">
+    <div class="invalid-feedback">
+      {{ getFieldError('bairro') }}
+    </div>
+  </div>
+
+  <!-- Cidade -->
+  <div class="col-md-4">
+    <label for="cidade" class="form-label">Cidade *</label>
+    <input 
+      type="text" 
+      class="form-control"
+      [class.is-invalid]="isFieldInvalid('cidade')"
+      id="cidade" 
+      formControlName="cidade"
+      placeholder="Nome da cidade">
+    <div class="invalid-feedback">
+      {{ getFieldError('cidade') }}
+    </div>
+  </div>
+
+  <!-- Estado -->
+  <div class="col-md-2">
+    <label for="estado" class="form-label">Estado *</label>
+    <input 
+      type="text" 
+      class="form-control"
+      [class.is-invalid]="isFieldInvalid('estado')"
+      id="estado" 
+      formControlName="estado"
+      placeholder="UF"
+      maxlength="2">
+    <div class="invalid-feedback">
+      {{ getFieldError('estado') }}
+    </div>
+  </div>
+
+  <!-- Status do Formulário -->
+  <div class="col-12 mt-3">
+    <div class="alert alert-info" *ngIf="form.invalid">
+      ℹ️ Preencha todos os campos obrigatórios para continuar.
+    </div>
+    <div class="alert alert-success" *ngIf="form.valid">
+      ✅ Informações residenciais preenchidas corretamente!
+    </div>
+  </div>
+</form>

@@ -1,0 +1,94 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="text-center mb-3">Formulário Multi-etapas</h3>
+          
+          <!-- Barra de Progresso -->
+          <div class="progress mb-3">
+            <div class="progress-bar" 
+                 role="progressbar" 
+                 [style.width.%]="getProgressPercentage()"
+                 [attr.aria-valuenow]="etapaAtual"
+                 aria-valuemin="0" 
+                 [attr.aria-valuemax]="totalEtapas">
+              Etapa {{etapaAtual}} de {{totalEtapas}}
+            </div>
+          </div>
+
+          <!-- Indicadores de Etapas -->
+          <div class="d-flex justify-content-between mb-3">
+            <div class="step" [class.active]="etapaAtual >= 1" [class.completed]="etapaAtual > 1">
+              <div class="step-number">1</div>
+              <div class="step-label">Dados Pessoais</div>
+            </div>
+            <div class="step" [class.active]="etapaAtual >= 2" [class.completed]="etapaAtual > 2">
+              <div class="step-number">2</div>
+              <div class="step-label">Endereço</div>
+            </div>
+            <div class="step" [class.active]="etapaAtual >= 3" [class.completed]="etapaAtual > 3">
+              <div class="step-number">3</div>
+              <div class="step-label">Profissional</div>
+            </div>
+            <div class="step" [class.active]="etapaAtual >= 4">
+              <div class="step-number">4</div>
+              <div class="step-label">Resumo</div>
+            </div>
+          </div>
+
+          <h4 class="text-center">{{getEtapaTitulo()}}</h4>
+        </div>
+
+        <div class="card-body">
+          <!-- Etapa 1: Dados Pessoais -->
+          <app-dados-pessoais 
+            *ngIf="etapaAtual === 1"
+            [dados]="formularioCompleto.dadosPessoais"
+            (dadosChange)="onDadosPessoaisChange($event)">
+          </app-dados-pessoais>
+
+          <!-- Etapa 2: Informações Residenciais -->
+          <app-informacoes-residenciais 
+            *ngIf="etapaAtual === 2"
+            [dados]="formularioCompleto.informacoesResidenciais"
+            (dadosChange)="onInformacoesResidenciaisChange($event)">
+          </app-informacoes-residenciais>
+
+          <!-- Etapa 3: Informações Profissionais -->
+          <app-informacoes-profissionais 
+            *ngIf="etapaAtual === 3"
+            [dados]="formularioCompleto.informacoesProfissionais"
+            (dadosChange)="onInformacoesProfissionaisChange($event)">
+          </app-informacoes-profissionais>
+
+          <!-- Etapa 4: Resumo -->
+          <app-resumo 
+            *ngIf="etapaAtual === 4"
+            [formulario]="formularioCompleto">
+          </app-resumo>
+        </div>
+
+        <div class="card-footer">
+          <div class="d-flex justify-content-between">
+            <button 
+              type="button" 
+              class="btn btn-secondary"
+              [disabled]="etapaAtual === 1"
+              (click)="etapaAnterior()">
+              ← Anterior
+            </button>
+            
+            <button 
+              type="button" 
+              class="btn btn-primary"
+              [disabled]="etapaAtual === totalEtapas"
+              (click)="proximaEtapa()">
+              Próximo →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

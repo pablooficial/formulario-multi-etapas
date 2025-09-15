@@ -1,0 +1,96 @@
+<div class="row">
+  <div class="col-12">
+    <h5 class="mb-4">Resumo das Informações</h5>
+    
+    <!-- Dados Pessoais -->
+    <div class="card mb-3">
+      <div class="card-header">
+        <h6 class="mb-0">📋 Dados Pessoais</h6>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <strong>Nome Completo:</strong><br>
+            {{ formulario.dadosPessoais.nomeCompleto || 'Não informado' }}
+          </div>
+          <div class="col-md-6">
+            <strong>Data de Nascimento:</strong><br>
+            {{ formulario.dadosPessoais.dataNascimento || 'Não informado' }}
+          </div>
+          <div class="col-md-6 mt-2">
+            <strong>CPF:</strong><br>
+            {{ formulario.dadosPessoais.cpf || 'Não informado' }}
+          </div>
+          <div class="col-md-6 mt-2">
+            <strong>Telefone:</strong><br>
+            {{ formulario.dadosPessoais.telefone || 'Não informado' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Informações Residenciais -->
+    <div class="card mb-3">
+      <div class="card-header">
+        <h6 class="mb-0">🏠 Informações Residenciais</h6>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-4">
+            <strong>CEP:</strong><br>
+            {{ formulario.informacoesResidenciais.cep || 'Não informado' }}
+          </div>
+          <div class="col-md-8">
+            <strong>Endereço:</strong><br>
+            {{ formulario.informacoesResidenciais.endereco || 'Não informado' }}
+          </div>
+          <div class="col-md-6 mt-2">
+            <strong>Bairro:</strong><br>
+            {{ formulario.informacoesResidenciais.bairro || 'Não informado' }}
+          </div>
+          <div class="col-md-4 mt-2">
+            <strong>Cidade:</strong><br>
+            {{ formulario.informacoesResidenciais.cidade || 'Não informado' }}
+          </div>
+          <div class="col-md-2 mt-2">
+            <strong>Estado:</strong><br>
+            {{ formulario.informacoesResidenciais.estado || 'Não informado' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Informações Profissionais -->
+    <div class="card mb-4">
+      <div class="card-header">
+        <h6 class="mb-0">💼 Informações Profissionais</h6>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <strong>Profissão:</strong><br>
+            {{ formulario.informacoesProfissionais.profissao || 'Não informado' }}
+          </div>
+          <div class="col-md-6">
+            <strong>Empresa:</strong><br>
+            {{ formulario.informacoesProfissionais.empresa || 'Não informado' }}
+          </div>
+          <div class="col-md-6 mt-2">
+            <strong>Salário:</strong><br>
+            {{ formulario.informacoesProfissionais.salario ? ('R$ ' + formulario.informacoesProfissionais.salario.toFixed(2).replace('.', ',')) : 'Não informado' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botão de Exportação -->
+    <div class="text-center">
+      <button 
+        type="button" 
+        class="btn btn-success btn-lg"
+        (click)="exportarPDF()">
+        📄 Exportar para PDF
+      </button>
+    </div>
+  </div>
+</div>
